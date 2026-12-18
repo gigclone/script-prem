@@ -12,8 +12,24 @@ auth="$(printf '%s:%s' "$method" "$pass" | base64 -w0)"
 
 clear
 echo "=========================================="
+NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
+PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
+if [ -n "$NS" ]; then
+    echo "NS Domain  : $NS"
+    echo "SlowDNS Key: $PUB"
+    echo "DNS Resolver: 8.8.8.8"
+    echo "------------------------------------------"
+fi
 echo "           AKUN SHADOWSOCKS               "
 echo "=========================================="
+NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
+PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
+if [ -n "$NS" ]; then
+    echo "NS Domain  : $NS"
+    echo "SlowDNS Key: $PUB"
+    echo "DNS Resolver: 8.8.8.8"
+    echo "------------------------------------------"
+fi
 echo "Host     : $DOMAIN"
 echo "Username : $user"
 echo "Method   : $method"
@@ -33,13 +49,6 @@ echo "Link NTLS: ss://$auth@$DOMAIN:80?path=/ss-ws&security=none&type=ws&host=$D
 echo "------------------------------------------"
 echo "Link gRPC TLS : ss://$auth@$DOMAIN:443?mode=gun&security=tls&type=grpc&serviceName=ss-grpc&sni=$DOMAIN#$user-grpc"
 echo "------------------------------------------"
-NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
-PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
-if [ -n "$NS" ]; then
-    echo "NS Domain  : $NS"
-    echo "SlowDNS Key: $PUB"
-    echo "DNS Resolver SlowDNS: 8.8.8.8, 1.1.1.1, 9.9.9.9, 208.67.222.222, 94.140.14.14, 77.88.8.8, 8.26.56.26, 1.0.0.2"
-fi
 echo "=========================================="
 
 command -v notify-telegram >/dev/null && notify-telegram "Akun SS baru: $user, expired $exp ($(hostname))"

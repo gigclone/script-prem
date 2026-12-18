@@ -20,8 +20,24 @@ mkdir -p /etc/gratis/quota
 echo "$quota" > "/etc/gratis/quota/ssh-$user"
 clear
 echo "=========================================="
+NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
+PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
+if [ -n "$NS" ]; then
+    echo "NS Domain  : $NS"
+    echo "SlowDNS Key: $PUB"
+    echo "DNS Resolver: 8.8.8.8"
+    echo "------------------------------------------"
+fi
 echo "         AKUN SSH WEBSOCKET"
 echo "=========================================="
+NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
+PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
+if [ -n "$NS" ]; then
+    echo "NS Domain  : $NS"
+    echo "SlowDNS Key: $PUB"
+    echo "DNS Resolver: 8.8.8.8"
+    echo "------------------------------------------"
+fi
 echo "Host/IP  : ${DOMAIN:-$IP}"
 echo "Username : $user"
 echo "Password : $pass"
@@ -38,20 +54,6 @@ echo "Path         : /ssh"
 echo "------------------------------------------"
 echo "Payload WS:"
 echo "GET /ssh HTTP/1.1[crlf]Host: ${DOMAIN:-$IP}[crlf]Upgrade: websocket[crlf][crlf]"
-NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
-PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
-if [ -n "$NS" ] && [ -n "$PUB" ]; then
-    echo "------------------------------------------"
-    echo "SlowDNS NS    : $NS"
-    echo "SlowDNS Pubkey: $PUB"
-fi
-NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
-PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
-if [ -n "$NS" ]; then
-    echo "NS Domain  : $NS"
-    echo "SlowDNS Key: $PUB"
-    echo "DNS Resolver SlowDNS: 8.8.8.8, 1.1.1.1, 9.9.9.9, 208.67.222.222, 94.140.14.14, 77.88.8.8, 8.26.56.26, 1.0.0.2"
-fi
 echo "=========================================="
 
 openvpn add "$user" "$pass"
