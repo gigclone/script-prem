@@ -28,7 +28,7 @@ if wget --prefer-family=IPv4 --timeout=15 --tries=3 -q -O "$tmp" "$REPO_RAW/conf
         | .api = $tpl[0].api
         | .policy = $tpl[0].policy
         | .outbounds as $oldout
-        | .outbounds = ((($oldout // []) | unique_by(.tag)) + [$tpl[0].outbounds[]? | select(.tag as $t | ($oldout // []) | map(.tag) | index($t) | not)])
+        | .outbounds = (((($oldout // []) | unique_by(.tag)) + [$tpl[0].outbounds[]? | select(.tag as $t | ($oldout // []) | map(.tag) | index($t) | not)]) | sort_by(if .tag=="direct" then 0 else 1 end))
         | .routing.rules = ([{type:"field",inboundTag:["api"],outboundTag:"api"},{type:"field",protocol:["bittorrent"],outboundTag:"block"}] + [(.routing.rules // [])[] | select(.outboundTag != "api" and .outboundTag != "block")])
     ' /usr/local/etc/xray/config.json > "$merged" && jq empty "$merged"; then
         cp /usr/local/etc/xray/config.json /usr/local/etc/xray/config.json.bak
