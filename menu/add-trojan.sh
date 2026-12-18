@@ -34,6 +34,10 @@ echo "------------------------------------------"
 echo "Link TLS : trojan://$pass@$DOMAIN:443?path=/trojan-ws&security=tls&type=ws&host=$DOMAIN&sni=$DOMAIN#$user"
 echo "------------------------------------------"
 echo "Link gRPC TLS: trojan://$pass@$DOMAIN:443?mode=gun&security=tls&type=grpc&serviceName=trojan-grpc&sni=$DOMAIN#$user-grpc"
+if [ -n "$NS" ] && [ -n "$PUB" ]; then
+    echo "------------------------------------------"
+    echo "Link SlowDNS: trojan://$pass@$DOMAIN:80?path=/trojan-ws&security=none&type=ws&host=$DOMAIN&slowdns=$NS&slowdnskey=$PUB#$user-slowdns"
+fi
 echo "=========================================="
 
 command -v notify-telegram >/dev/null && notify-telegram "Akun TROJAN baru: $user, expired $exp ($(hostname))"

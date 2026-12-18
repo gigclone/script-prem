@@ -44,6 +44,11 @@ link_grpc_tls="vmess://$(printf '{"v":"2","ps":"%s-grpc","add":"%s","port":"443"
 echo "------------------------------------------"
 echo "Link gRPC TLS : $link_grpc_tls"
 echo "------------------------------------------"
+if [ -n "$NS" ] && [ -n "$PUB" ]; then
+    link_slowdns="vmess://$(printf '{"v":"2","ps":"%s-slowdns","add":"%s","port":"80","id":"%s","aid":"0","scy":"auto","net":"ws","type":"none","host":"%s","path":"/vmess","tls":"none","slowdns":"%s","slowdnskey":"%s"}' "$user" "$DOMAIN" "$uuid" "$DOMAIN" "$NS" "$PUB" | base64 -w0)"
+    echo "------------------------------------------"
+    echo "Link SlowDNS: $link_slowdns"
+fi
 echo "=========================================="
 
 command -v notify-telegram >/dev/null && notify-telegram "Akun VMESS baru: $user, expired $exp ($(hostname))"

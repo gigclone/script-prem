@@ -41,6 +41,10 @@ echo "Link NTLS: ss://$auth@$DOMAIN:80?path=/ss-ws&security=none&type=ws&host=$D
 echo "------------------------------------------"
 echo "Link gRPC TLS : ss://$auth@$DOMAIN:443?mode=gun&security=tls&type=grpc&serviceName=ss-grpc&sni=$DOMAIN#$user-grpc"
 echo "------------------------------------------"
+if [ -n "$NS" ] && [ -n "$PUB" ]; then
+    echo "------------------------------------------"
+    echo "Link SlowDNS: ss://$auth@$DOMAIN:80?path=/ss-ws&security=none&type=ws&host=$DOMAIN&slowdns=$NS&slowdnskey=$PUB#$user-slowdns"
+fi
 echo "=========================================="
 
 command -v notify-telegram >/dev/null && notify-telegram "Akun SS baru: $user, expired $exp ($(hostname))"

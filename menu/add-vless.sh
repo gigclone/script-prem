@@ -39,6 +39,10 @@ echo "Link NTLS: vless://$uuid@$DOMAIN:80?path=/vless&security=none&encryption=n
 echo "------------------------------------------"
 echo "Link gRPC TLS : vless://$uuid@$DOMAIN:443?mode=gun&security=tls&encryption=none&type=grpc&serviceName=vless-grpc&sni=$DOMAIN#$user-grpc"
 echo "------------------------------------------"
+if [ -n "$NS" ] && [ -n "$PUB" ]; then
+    echo "------------------------------------------"
+    echo "Link SlowDNS: vless://$uuid@$DOMAIN:80?path=/vless&security=none&encryption=none&type=ws&host=$DOMAIN&slowdns=$NS&slowdnskey=$PUB#$user-slowdns"
+fi
 echo "=========================================="
 
 reality add "$user" "$uuid" "$exp"
