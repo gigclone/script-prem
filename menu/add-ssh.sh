@@ -20,14 +20,6 @@ mkdir -p /etc/gratis/quota
 echo "$quota" > "/etc/gratis/quota/ssh-$user"
 clear
 echo "=========================================="
-NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
-PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
-if [ -n "$NS" ]; then
-    echo "NS Domain  : $NS"
-    echo "SlowDNS Key: $PUB"
-    echo "DNS Resolver: 8.8.8.8"
-    echo "------------------------------------------"
-fi
 echo "         AKUN SSH WEBSOCKET"
 echo "=========================================="
 NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"

@@ -10,14 +10,6 @@ xray_add_client vless-ws "{\"id\":\"$uuid\",\"email\":\"$email\"}"
 
 clear
 echo "=========================================="
-NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
-PUB="$(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
-if [ -n "$NS" ]; then
-    echo "NS Domain  : $NS"
-    echo "SlowDNS Key: $PUB"
-    echo "DNS Resolver: 8.8.8.8"
-    echo "------------------------------------------"
-fi
 echo "              AKUN VLESS                  "
 echo "=========================================="
 NS="$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)"
