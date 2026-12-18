@@ -58,6 +58,9 @@ step "Firewall"                       07-firewall.sh
 step "Menu manager"                   08-menu.sh
 STEP=$((STEP+1)); echo "[$STEP/$TOTAL] SlowDNS"; wget --prefer-family=IPv4 -q -O /tmp/slowdns-lib.sh "$REPO_RAW/slowdns/lib.sh?v=$(date +%s)"; wget --prefer-family=IPv4 -q -O /tmp/install-slowdns.sh "$REPO_RAW/slowdns/install-ssh-xray.sh?v=$(date +%s)"; NS="$NS" bash /tmp/install-slowdns.sh || echo "SlowDNS gagal, install dari menu 6"
 
+STEP=$((STEP+1)); echo "[$STEP/$TOTAL] OpenVPN"; wget --prefer-family=IPv4 -q -O /tmp/openvpn.sh "$REPO_RAW/protocols/openvpn.sh?v=$(date +%s)"; bash /tmp/openvpn.sh || echo "OpenVPN gagal"
+STEP=$((STEP+1)); echo "[$STEP/$TOTAL] WireGuard"; wget --prefer-family=IPv4 -q -O /tmp/install-wireguard.sh "$REPO_RAW/menu/install-wireguard.sh?v=$(date +%s)"; bash /tmp/install-wireguard.sh || echo "WireGuard gagal"
+STEP=$((STEP+1)); echo "[$STEP/$TOTAL] UDP"; wget --prefer-family=IPv4 -q -O /tmp/install-udp.sh "$REPO_RAW/menu/install-udp.sh?v=$(date +%s)"; bash /tmp/install-udp.sh || echo "UDP gagal"
 IP="$(wget --prefer-family=IPv4 --timeout=15 --tries=3 -qO- api.ipify.org)"
 echo ""
 echo "=========================================="
@@ -72,5 +75,5 @@ echo "Path SSH     : /ssh"
 echo "Xray         : VMess/VLESS/Trojan/SS WS+gRPC 80/443"
 echo "Menu         : ketik menu"
 echo "=========================================="
-systemctl is-active ssh nginx xray slowdns fail2ban || true
+systemctl is-active ssh nginx xray slowdns fail2ban openvpn wg-quick@wg0 udpgw || true
 read -rp "Tekan Enter untuk keluar..." _
