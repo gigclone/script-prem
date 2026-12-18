@@ -28,25 +28,23 @@ while true; do
     echo -e "${C}║${G}  [2]${W} VMess          ${G}[6]${W} SlowDNS ${N}"
     echo -e "${C}║${G}  [3]${W} VLESS          ${G}[7]${W} Restart Service ${N}"
     echo -e "${C}║${G}  [4]${W} Trojan         ${G}[8]${W} Info Akun ${N}"
-    echo -e "${C}║${G}  [9]${W} WireGuard      ${G}[15]${W} Backup/Restore ${N}"
-    echo -e "${C}║${G} [10]${W} Reality        ${G}[16]${W} Telegram Notify ${N}"
-    echo -e "${C}║${G} [11]${W} OpenVPN        ${G}[17]${W} Ganti Domain/Banner ${N}"
-    echo -e "${C}║${G} [12]${W} UDP Custom     ${G}[18]${W} Speedtest ${N}"
-    echo -e "${C}║${G} [13]${W} Limit IP/Kuota ${G}[19]${W} BBR / Swap / DNS ${N}"
-    echo -e "${C}║${G} [14]${W} Port Info      ${G}[20]${W} Auto Reboot ${N}"
+    echo -e "${C}║${G}  [9]${W} WireGuard      ${G}[14]${W} Telegram Notify ${N}"
+    echo -e "${C}║${G} [10]${W} UDP Custom     ${G}[15]${W} Ganti Domain/Banner ${N}"
+    echo -e "${C}║${G} [11]${W} Limit IP/Kuota ${G}[16]${W} Speedtest ${N}"
+    echo -e "${C}║${G} [12]${W} Port Info      ${G}[17]${W} BBR / Swap / DNS ${N}"
+    echo -e "${C}║${G} [13]${W} Backup/Restore ${G}[18]${W} Auto Reboot ${N}"
     echo -e "${C}║${R}  [0]${W} Keluar ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
     echo -e "${C}║${Y}      Gunakan script ini dengan bijak       ${C}║${N}"
     echo -e "${C}╚══════════════════════════════════════════════╝${N}"
-    read -rp "Pilih [0-20]: " opt
+    read -rp "Pilih [0-18]: " opt
     case "$opt" in
         1) menu-ssh ;; 2) menu-vmess ;; 3) menu-vless ;;
         4) menu-trojan ;; 5) menu-ss ;; 6) menu-slowdns ;;
         7) restart-service ;; 8) info-akun ;; 0) exit 0 ;;
-        9) install-wireguard ;; 10) bash <(wget -qO- https://raw.githubusercontent.com/gigclone/script-prem/main/protocols/reality.sh) ;;
-        11) bash <(wget -qO- https://raw.githubusercontent.com/gigclone/script-prem/main/protocols/openvpn.sh) ;; 12) install-udp ;;
-        13) echo "Limit IP/Kuota diatur saat buat akun." ;; 14) port-info ;; 15) backup-restore ;; 16) notify-telegram ;;
-        17) change-domain ;; 18) speedtest ;; 19) install-bbr ;; 20) auto-reboot ;;
+        9) install-wireguard ;; 10) install-udp ;;
+        11) echo "Limit IP/Kuota diatur saat buat akun." ;; 12) port-info ;; 13) backup-restore ;; 14) notify-telegram ;;
+        15) change-domain ;; 16) speedtest ;; 17) install-bbr ;; 18) auto-reboot ;;
         *) echo "Pilihan tidak dikenal." ;;
     esac
     echo; read -rp "Tekan Enter untuk kembali..." _
