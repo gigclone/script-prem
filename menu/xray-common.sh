@@ -28,8 +28,8 @@ ask_user_days() {
     [ -n "$user" ] && [ -n "$days" ] || { echo "Input tidak lengkap."; exit 1; }
     xray_user_exists "$user" && { echo "User $user sudah ada."; exit 1; }
     exp="$(date -d "+$days days" +%Y-%m-%d)"
-    # Email = username polos; expired disimpan terpisah
-    email="$user"
+    # Catatan expired disimpan di nama email: user@YYYY-MM-DD
+    email="$user@$exp"
     mkdir -p /etc/gratis/expired
     echo "$exp" > "/etc/gratis/expired/$user"
 }
