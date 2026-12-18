@@ -15,28 +15,10 @@ slowdns_prompt_ns() {
 slowdns_build() {
     mkdir -p /etc/gratis/slowdns
     if [ ! -x /etc/gratis/slowdns/dnstt-server ]; then
-        export DEBIAN_FRONTEND=noninteractive
-        apt-get install -y git >/dev/null 2>&1 || true
-        # dnstt butuh Go >= 1.21; Go apt lama terlalu tua, pakai Go resmi
-        if ! go version 2>/dev/null | grep -qE 'go1\.(2[1-9]|[3-9][0-9])'; then
-            log "Memasang Go resmi untuk build dnstt..."
-            arch="$(dpkg --print-architecture)"
-            wget --prefer-family=IPv4 --timeout=30 --tries=3 -q -O /tmp/go.tar.gz \
-                "https://go.dev/dl/go1.23.4.linux-${arch}.tar.gz" || die "Gagal unduh Go"
-            rm -rf /usr/local/go
-            tar -C /usr/local -xzf /tmp/go.tar.gz
-            rm -f /tmp/go.tar.gz
-            export PATH="/usr/local/go/bin:$PATH"
-        fi
-        go version
-        build="$(mktemp -d)"
-        git clone -q https://www.bamsoftware.com/git/dnstt.git "$build/dnstt" \
-            || die "Gagal clone source dnstt"
-        (cd "$build/dnstt/dnstt-server" && go build -o /etc/gratis/slowdns/dnstt-server .) \
-            || die "Build dnstt-server gagal"
-        (cd "$build/dnstt/dnstt-client" && go build -o /etc/gratis/slowdns/dnstt-client .) \
-            || die "Build dnstt-client gagal"
-        rm -rf "$build"
+        arch="$(dpkg --print-architecture)"
+        log "Mengunduh binary dnstt ($arch)..."
+        wget --prefer-family=IPv4 --timeout=30 --tries=3 -q -O /etc/gratis/slowdns/dnstt-server "$REPO_RAW/slowdns/bin/dnstt-server-${arch}" || die "Gagal unduh dnstt-server"
+        wget --prefer-family=IPv4 --timeout=30 --tries=3 -q -O /etc/gratis/slowdns/dnstt-client "$REPO_RAW/slowdns/bin/dnstt-client-${arch}" || die "Gagal unduh dnstt-client"
     fi
     chmod +x /etc/gratis/slowdns/dnstt-server /etc/gratis/slowdns/dnstt-client
     # kunci server sekali saja, jangan diganti agar akun lama tetap valid
