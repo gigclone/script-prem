@@ -43,3 +43,4 @@ echo "=========================================="
 
 reality add "$user" "$uuid" "$exp"
 command -v notify-telegram >/dev/null && notify-telegram "Akun VLESS baru: $user, expired $exp ($(hostname))"
+bash /usr/bin/auto-backup-github 2>/dev/null || true

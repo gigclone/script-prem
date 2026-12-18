@@ -47,3 +47,4 @@ echo "------------------------------------------"
 echo "=========================================="
 
 command -v notify-telegram >/dev/null && notify-telegram "Akun VMESS baru: $user, expired $exp ($(hostname))"
+bash /usr/bin/auto-backup-github 2>/dev/null || true
