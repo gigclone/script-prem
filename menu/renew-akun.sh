@@ -4,6 +4,7 @@ proto="${1:-xray}"
 XRAY_CONFIG=/usr/local/etc/xray/config.json
 clear
 echo "=== RENEW AKUN ${proto^^} ==="
+[ "$proto" = "ssh" ] && list-ssh || list-xray "$proto"
 read -rp "Username: " user
 read -rp "Tambah hari: " days
 [ -n "$user" ] && [ -n "$days" ] || { echo "Input tidak lengkap."; exit 1; }
@@ -26,7 +27,7 @@ else
     [ -n "$curd" ] && [ "$curd" \> "$base" ] && base="$curd"
     exp="$(date -d "$base +$days days" +%Y-%m-%d)"
     tmp="$(mktemp)"
-    jq --arg old "$old" --arg new "$user" \
+    jq --arg old "$old" --arg new "$user@$exp" \
         '(.inbounds[].settings.clients[] | select(.email==$old) | .email) = $new' \
         "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
     mkdir -p /etc/gratis/expired; echo "$exp" > "/etc/gratis/expired/$user"
