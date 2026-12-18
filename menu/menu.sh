@@ -19,6 +19,8 @@ while true; do
     echo -e "${C}║${W} OS     : ${OS:-} ${N}"
     echo -e "${C}║${W} RAM    : $RAM ${N}"
     echo -e "${C}║${W} Uptime : $UPTIME ${N}"
+    EXP=$(curl -s --max-time 5 https://raw.githubusercontent.com/gigclone/ijin/main/ijin.txt | awk -F'|' -v ip="$IP" '$2==ip{print $3}')
+    echo -e "${C}║${W} Exp Script : ${EXP:-} ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
     echo -e "${C}║${W} SSH $(svc ssh)  Xray $(svc xray)  Nginx $(svc nginx)  SlowDNS $(svc slowdns) ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
