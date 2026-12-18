@@ -21,7 +21,7 @@ echo " Shadowsocks gRPC    : 443 (serviceName ss-grpc)"
 echo " SlowDNS             : 53/udp -> 5300/udp"
 echo " OpenVPN             : 1194/udp"
 echo " WireGuard           : 51820/udp"
-echo " UDP Custom (udpgw)  : 7300"
+echo " UDP Custom          : 36712/udp"
 echo " VLESS Reality       : 9443"
 echo "------------------------------------------"
 ss -tlnp 2>/dev/null | grep -E ':(22|53|80|109|143|443|1194|5300|7300|9443|51820) ' || ss -tln | grep -E ':(22|53|80|109|143|443|1194|5300|7300|9443|51820) '
