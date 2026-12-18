@@ -10,6 +10,18 @@ if [ -f /etc/gratis/slowdns/ns-domain ]; then
     echo "SlowDNS Key: $(cat /etc/gratis/slowdns/server.pub 2>/dev/null)"
     echo "Status     : $(systemctl is-active slowdns 2>/dev/null)"
     echo "=========================================="
+    echo " 1. Ganti NS Domain"
+    echo " 0. Kembali"
+    read -rp "Select menu [0-1]: " opt
+    if [ "$opt" = "1" ]; then
+        read -rp "NS domain baru: " NEWNS
+        OLDNS=$(cat /etc/gratis/slowdns/ns-domain)
+        echo "$NEWNS" > /etc/gratis/slowdns/ns-domain
+        sed -i "s/$OLDNS/$NEWNS/g" /etc/systemd/system/slowdns.service
+        systemctl daemon-reload; systemctl restart slowdns
+        echo "NS diganti: $OLDNS -> $NEWNS"
+        echo "Jangan lupa buat record NS $NEWNS di Cloudflare mengarah ke domain VPS."
+    fi
     exit 0
 fi
 echo " 1. SlowDNS SSH saja"
