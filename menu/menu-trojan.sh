@@ -17,7 +17,7 @@ while true; do
     read -rp "Select menu [0-6]: " opt
     case "$opt" in
         1) add-trojan ;;
-        2) del-xray ;;
+        2) del-xray trojan ;;
         3) list-xray trojan ;;
         4) cek-login trojan ;;
         5) renew-akun trojan ;;

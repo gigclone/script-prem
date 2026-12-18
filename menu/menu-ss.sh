@@ -17,7 +17,7 @@ while true; do
     read -rp "Select menu [0-6]: " opt
     case "$opt" in
         1) add-ss ;;
-        2) del-xray ;;
+        2) del-xray ss ;;
         3) list-xray ss ;;
         4) cek-login ss ;;
         5) renew-akun ss ;;
