@@ -26,19 +26,19 @@ check_xray() { # check_xray <proto> <user> <limit>
     local proto="$1" user="$2" limit="$3" since ips count
     [ -f /var/log/xray/access.log ] || return
     since="$(date -d '5 minutes ago' '+%Y/%m/%d %H:%M')"
-    ips="$(awk -v s="$since" -v u="email: $user@" '
-        substr($0,1,16) >= s && index($0,u) {
+    ips="$(awk -v s="$since" -v u="$user" '
+        substr($0,1,16) >= s && $0 ~ ("email: " u "(@|$)") {
             ip=$3; sub(/:[0-9]+$/,"",ip); print ip
         }' /var/log/xray/access.log | sort -u)"
     count="$(printf '%s\n' "$ips" | grep -c .)"
     if [ "$count" -gt "$limit" ]; then
         echo "$(date '+%F %T') XRAY $proto $user: $count IP > limit $limit, akun DIHAPUS" >> "$LOG"
         tmp="$(mktemp)"
-        jq --arg u "$user@" \
-            '(.inbounds[].settings.clients) |= map(select(.email | startswith($u) | not))' \
+        jq --arg u "$user" \
+            '(.inbounds[] | select(.settings.clients) | .settings.clients) |= map(select(((.email // "") == $u or ((.email // "") | startswith($u + "@"))) | not))' \
             "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
         systemctl restart xray
-        rm -f "$LIMIT_DIR/$proto-$user" "/etc/gratis/quota/$proto-$user"
+        rm -f "/etc/gratis/expired/$user" "$LIMIT_DIR/$proto-$user" "/etc/gratis/quota/$proto-$user"
         notify-telegram "Akun $proto $user DIHAPUS: $count IP melebihi limit $limit ($(hostname))"
     fi
 }

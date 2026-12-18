@@ -15,7 +15,7 @@ done
 echo "--- XRAY ---"
 jq -r '[.inbounds[].settings.clients[]? | .email] | unique[]' \
     /usr/local/etc/xray/config.json 2>/dev/null | while read -r e; do
-    u="${e%@*}"; exp="${e#*@}"
+    u="${e%@*}"; exp="$(cat /etc/gratis/expired/"$u" 2>/dev/null)"; [ -n "$exp" ] || exp="${e#*@}"; [ "$exp" = "$e" ] && exp="-"
     lip="$(cat /etc/gratis/limit-ip/*-"$u" 2>/dev/null | head -1)"; lip="${lip:-0}"
     quo="$(cat /etc/gratis/quota/*-"$u" 2>/dev/null | head -1)"; quo="${quo:-0}"
     printf " %-20s exp:%-14s limitIP:%-3s kuota:%sGB\n" "$u" "$exp" "$lip" "$quo"

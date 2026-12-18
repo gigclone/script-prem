@@ -28,7 +28,7 @@ while true; do
             fi
             continue
         fi
-        email="$(jq -r --arg u "$user@" '[.inbounds[].settings.clients[]? | .email | select(startswith($u))] | first // empty' "$XRAY_CONFIG" 2>/dev/null)"
+        email="$(jq -r --arg u "$user" '[.inbounds[].settings.clients[]? | .email | select(. == $u or startswith($u + "@"))] | first // empty' "$XRAY_CONFIG" 2>/dev/null)"
         [ -n "$email" ] || continue
         used="$(/usr/local/bin/xray api statsquery --server=127.0.0.1:10085 \
             -pattern "user>>>$email>>>traffic" 2>/dev/null \
@@ -38,8 +38,8 @@ while true; do
         if [ "${used:-0}" -ge "$limit" ]; then
             echo "$(date '+%F %T') QUOTA $proto $user: $used >= $limit byte, akun dinonaktifkan" >> "$LOG"
             tmp="$(mktemp)"
-            jq --arg u "$user@" \
-                '(.inbounds[].settings.clients) |= map(select((.email // "") | startswith($u) | not))' \
+            jq --arg u "$user" \
+                '(.inbounds[] | select(.settings.clients) | .settings.clients) |= map(select(((.email // "") == $u or ((.email // "") | startswith($u + "@"))) | not))' \
                 "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
             systemctl restart xray
             mv "$f" "$f.disabled" 2>/dev/null || true

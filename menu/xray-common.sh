@@ -14,7 +14,7 @@ xray_add_client() {
 }
 
 xray_user_exists() {
-    jq -e --arg u "$1" '[.inbounds[].settings.clients[]? | select(.email == $u)] | length > 0' \
+    jq -e --arg u "$1" '[.inbounds[].settings.clients[]? | select((.email // "") == $u or ((.email // "") | startswith($u + "@")))] | length > 0' \
         "$XRAY_CONFIG" >/dev/null
 }
 
@@ -28,8 +28,10 @@ ask_user_days() {
     [ -n "$user" ] && [ -n "$days" ] || { echo "Input tidak lengkap."; exit 1; }
     xray_user_exists "$user" && { echo "User $user sudah ada."; exit 1; }
     exp="$(date -d "+$days days" +%Y-%m-%d)"
-    # Catatan expired disimpan di nama email: user@YYYY-MM-DD
-    email="$user@$exp"
+    # Email = username polos; expired disimpan terpisah
+    email="$user"
+    mkdir -p /etc/gratis/expired
+    echo "$exp" > "/etc/gratis/expired/$user"
 }
 
 # save_ip_limit <proto> - simpan limit IP akun yang baru dibuat

@@ -27,7 +27,8 @@ if [ "$proto" = "ssh" ]; then
     echo "Password : $pass"
     echo "Port WS  : 80 / TLS 443, path /ssh"
 elif [ "$proto" = "trojan" ]; then
-    email="$user@$exp"
+    email="$user"
+    mkdir -p /etc/gratis/expired; echo "$exp" > "/etc/gratis/expired/$user"
     xray_add_client trojan-grpc "{\"password\":\"$pass\",\"email\":\"$email\"}"
     xray_add_client trojan-ws "{\"password\":\"$pass\",\"email\":\"$email\"}"
     echo "Password : $pass"
@@ -35,7 +36,8 @@ elif [ "$proto" = "trojan" ]; then
     echo "Link NTLS: trojan://$pass@$DOMAIN:80?path=%2Ftrojan-ws&security=none&host=$DOMAIN&type=ws#$user"
     echo "Link gRPC: trojan://$pass@$DOMAIN:443?mode=gun&security=tls&type=grpc&serviceName=trojan-grpc&sni=$DOMAIN#$user-grpc"
 elif [ "$proto" = "ss" ]; then
-    email="$user@$exp"
+    email="$user"
+    mkdir -p /etc/gratis/expired; echo "$exp" > "/etc/gratis/expired/$user"
     xray_add_client ss-grpc "{\"method\":\"aes-128-gcm\",\"password\":\"$pass\",\"email\":\"$email\"}"
     xray_add_client ss-ws "{\"method\":\"aes-128-gcm\",\"password\":\"$pass\",\"email\":\"$email\"}"
     echo "Password : $pass (aes-128-gcm)"
@@ -44,7 +46,8 @@ elif [ "$proto" = "ss" ]; then
     echo "Link NTLS: ss://$auth@$DOMAIN:80?path=/ss-ws&security=none&type=ws&host=$DOMAIN#$user"
     echo "Link gRPC: ss://$auth@$DOMAIN:443?mode=gun&security=tls&type=grpc&serviceName=ss-grpc&sni=$DOMAIN#$user-grpc"
 else
-    email="$user@$exp"
+    email="$user"
+    mkdir -p /etc/gratis/expired; echo "$exp" > "/etc/gratis/expired/$user"
     uuid="$(cat /proc/sys/kernel/random/uuid)"
     if [ "$proto" = "vless" ]; then
         xray_add_client vless-grpc "{\"id\":\"$uuid\",\"email\":\"$email\"}"

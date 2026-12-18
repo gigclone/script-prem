@@ -12,16 +12,17 @@ echo "4. Buka Xray"
 read -rp "Pilih: " opt
 read -rp "Username: " user
 [ -n "$user" ] || exit 1
+user="${user%@*}"
 case "$opt" in
 1) usermod -L "$user" && pkill -u "$user" 2>/dev/null; echo "SSH $user dikunci." ;;
 2) usermod -U "$user"; echo "SSH $user dibuka." ;;
 3)
-    jq --arg u "$user@" \
-        '[.inbounds[] | {tag, clients: [.settings.clients[]? | select(.email | startswith($u))]} | select(.clients | length > 0)]' \
+    jq --arg u "$user" \
+        '[.inbounds[] | {tag, clients: [.settings.clients[]? | select(((.email // "") == $u or ((.email // "") | startswith($u + "@"))))]} | select(.clients | length > 0)]' \
         "$XRAY_CONFIG" > "$LOCK_DIR/xray-$user.json"
     tmp="$(mktemp)"
-    jq --arg u "$user@" \
-        '(.inbounds[].settings.clients) |= map(select((.email // "") | startswith($u) | not))' \
+    jq --arg u "$user" \
+        '(.inbounds[] | select(.settings.clients) | .settings.clients) |= map(select(((.email // "") == $u or ((.email // "") | startswith($u + "@"))) | not))' \
         "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
     systemctl restart xray
     echo "Xray $user dikunci (client disimpan, bisa dibuka lagi)."

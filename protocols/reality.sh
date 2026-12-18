@@ -49,7 +49,7 @@ add)
     jq -e '.inbounds[] | select(.tag=="vless-reality")' "$XRAY_CONFIG" >/dev/null 2>&1 || exit 0
     user="$2"; uuid="$3"; exp="$4"
     tmp="$(mktemp)"
-    jq --arg id "$uuid" --arg email "$user@$exp" '
+    jq --arg id "$uuid" --arg email "$user" '
         (.inbounds[] | select(.tag=="vless-reality") | .settings.clients) +=
         [{id: $id, flow: "xtls-rprx-vision", email: $email}]' \
         "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
