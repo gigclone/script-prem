@@ -6,7 +6,7 @@ if [ ! -x ~/.acme.sh/acme.sh ]; then
     curl -s --happy-eyeballs-timeout-ms 200 https://get.acme.sh | sh -s email=admin@"$DOMAIN" >/dev/null 2>&1
 fi
 systemctl stop nginx
-~/.acme.sh/acme.sh --set-default-ca --server letsencrypt >/dev/null 2>&1; ~/.acme.sh/acme.sh --register-account -m admin@"$DOMAIN" --server letsencrypt >/dev/null 2>&1; ~/.acme.sh/acme.sh --update-account -m admin@"$DOMAIN" >/dev/null 2>&1; ~/.acme.sh/acme.sh --issue -d "$DOMAIN" --standalone -k ec-384 --force || warn "Issue sertifikat gagal, lanjut tanpa SSL."
+~/.acme.sh/acme.sh --set-default-ca --server letsencrypt >/dev/null 2>&1; ~/.acme.sh/acme.sh --register-account -m admin@"$DOMAIN" --server letsencrypt >/dev/null 2>&1; ~/.acme.sh/acme.sh --update-account -m admin@"$DOMAIN" >/dev/null 2>&1; ~/.acme.sh/acme.sh --issue -d "$DOMAIN" --standalone -k ec-384 || warn "Issue sertifikat gagal, lanjut tanpa SSL."
 mkdir -p /etc/gratis/ssl
 if ~/.acme.sh/acme.sh --install-cert -d "$DOMAIN" --ecc \
     --key-file /etc/gratis/ssl/key.pem \
