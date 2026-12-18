@@ -7,7 +7,7 @@ read -rp "Username yang dihapus: " user
 [ -n "$user" ] || exit 1
 tmp="$(mktemp)"
 jq --arg prefix "$user@" \
-    '(.inbounds[].settings.clients) |= map(select((.email // "") | startswith($prefix) | not))' \
+    '(.inbounds[] | select(.settings.clients) | .settings.clients) |= map(select((.email // "") | startswith($prefix) | not))' \
     "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
 rm -f /etc/gratis/limit-ip/vmess-"$user" /etc/gratis/limit-ip/vless-"$user" /etc/gratis/limit-ip/trojan-"$user" /etc/gratis/limit-ip/ss-"$user"
 systemctl restart xray
