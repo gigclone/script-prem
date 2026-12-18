@@ -18,7 +18,7 @@ while true; do
     case "$opt" in
         1) add-trojan ;;
         2) del-xray ;;
-        3) list-xray ;;
+        3) list-xray trojan ;;
         4) cek-login trojan ;;
         5) renew-akun trojan ;;
         6) trial-akun trojan ;;

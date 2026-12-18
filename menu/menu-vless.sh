@@ -18,7 +18,7 @@ while true; do
     case "$opt" in
         1) add-vless ;;
         2) del-xray ;;
-        3) list-xray ;;
+        3) list-xray vless ;;
         4) cek-login vless ;;
         5) renew-akun vless ;;
         6) trial-akun vless ;;
