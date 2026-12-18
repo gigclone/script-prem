@@ -16,7 +16,7 @@ while true; do
         if [ -n "$expired" ]; then
             tmp="$(mktemp)"
             jq --arg t "$today" \
-                '(.inbounds[].settings.clients) |= map(select((.email | test("@[0-9]{4}-[0-9]{2}-[0-9]{2}$") | not) or (.email | split("@")[1] >= $t)))' \
+                '(.inbounds[] | select(.settings.clients) | .settings.clients) |= map(select((.email | test("@[0-9]{4}-[0-9]{2}-[0-9]{2}$") | not) or (.email | split("@")[1] >= $t)))' \
                 "$XRAY_CONFIG" > "$tmp" && jq empty "$tmp" && mv "$tmp" "$XRAY_CONFIG" && chmod 644 "$XRAY_CONFIG"
             systemctl restart xray
             for e in $expired; do
