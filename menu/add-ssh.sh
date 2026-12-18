@@ -50,4 +50,4 @@ echo "=========================================="
 
 openvpn add "$user" "$pass"
 command -v notify-telegram >/dev/null && notify-telegram "Akun SSH baru: $user, expired $exp ($(hostname))"
-bash /usr/bin/auto-backup-github 2>/dev/null || true
+bash /usr/sbin/auto-backup-github 2>/dev/null || true
