@@ -1,0 +1,23 @@
+#!/bin/bash
+# slowdns-info - status SlowDNS
+clear
+echo -e "\033[1;93m══════════════════════════════════════════\033[0m"
+echo -e "\033[42m            ∆ SLOWDNS INFO ∆            \033[0m"
+echo -e "\033[1;93m══════════════════════════════════════════\033[0m"
+echo " Status : $(systemctl is-active slowdns 2>/dev/null || echo inactive)"
+echo " Mode   : $(cat /etc/gratis/slowdns/mode 2>/dev/null || echo -)"
+echo " NS     : $(cat /etc/gratis/slowdns/ns-domain 2>/dev/null || echo -)"
+echo " Pubkey : $(cat /etc/gratis/slowdns/server.pub 2>/dev/null || echo -)"
+echo " Domain : $(cat /etc/gratis/domain 2>/dev/null || echo -)"
+echo "------------------------------------------"
+echo " Record DNS yang harus ada (DNS only):"
+echo " NS  $(cat /etc/gratis/slowdns/ns-domain 2>/dev/null || echo ns-domain)  ->  $(cat /etc/gratis/domain 2>/dev/null || echo domain-vps)"
+echo "DNS Resolver SlowDNS (coba satu-satu di aplikasi):"
+echo "  8.8.8.8, 8.8.4.4 (Google)"
+echo "  1.1.1.1, 1.0.0.1 (Cloudflare)"
+echo "  9.9.9.9, 149.112.112.112 (Quad9)"
+echo "  208.67.222.222, 208.67.220.220 (OpenDNS)"
+echo "  94.140.14.14, 94.140.15.15 (AdGuard)"
+echo "  77.88.8.8, 77.88.8.1 (Yandex)"
+echo "  8.26.56.26, 8.20.247.20 (Comodo)"
+echo "  1.0.0.2, 1.1.1.2 (Cloudflare Malware)"
