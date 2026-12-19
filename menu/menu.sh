@@ -12,6 +12,13 @@ while true; do
     UPTIME=$(uptime -p | sed 's/up //')
     echo -e "${C}╔══════════════════════════════════════════════╗${N}"
     echo -e "${C}║${Y}           ∆  KAMPRET DASAR  ∆               ${C}║${N}"
+    IFACE=$(ip route show default 2>/dev/null | awk '{print $5; exit}')
+    read TODAY_RX TODAY_TX TODAY_TOT <<< "$(vnstat -i "$IFACE" 2>/dev/null | awk '/today/{print $2$3, $5$6, $8$9}')"
+    read YEST_RX YEST_TX YEST_TOT <<< "$(vnstat -i "$IFACE" 2>/dev/null | awk '/yesterday/{print $2$3, $5$6, $8$9}')"
+    read MON_RX MON_TX MON_TOT <<< "$(vnstat -i "$IFACE" -m 2>/dev/null | awk -v m="$(date +%Y-%m)" '$1==m{print $2$3, $5$6, $8$9}')"
+    echo -e "${C}║${W} Usage Today     : RX ${TODAY_RX:-0} | TX ${TODAY_TX:-0} | Total ${TODAY_TOT:-0} ${N}"
+    echo -e "${C}║${W} Usage Yesterday : RX ${YEST_RX:-0} | TX ${YEST_TX:-0} | Total ${YEST_TOT:-0} ${N}"
+    echo -e "${C}║${W} Usage Month     : RX ${MON_RX:-0} | TX ${MON_TX:-0} | Total ${MON_TOT:-0} ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
     echo -e "${C}║[38;5;196m Domain : ${DOMAIN:-} ${N}"
     [ -n "$NS" ] && echo -e "${C}║[38;5;202m NS     : $NS ${N}"
