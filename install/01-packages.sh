@@ -12,4 +12,4 @@ apt-get install -y -o Dpkg::Options::="--force-confold" \
     openssh-server dropbear nginx python3 jq curl wget unzip \
     vnstat fail2ban ufw netcat-openbsd lsof cron rsyslog gnupg
 log "Paket terpasang."
-systemctl enable --now fail2ban >/dev/null 2>&1 || true
+systemctl enable --now fail2ban vnstat >/dev/null 2>&1 || true
