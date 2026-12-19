@@ -13,7 +13,7 @@ update_file() { # update_file <path-repo> <tujuan> <mode>
 }
 update_file "lib/common.sh" /etc/gratis/common.sh 644
 update_file "config/ws-proxy.py" /etc/gratis/ws-proxy.py 755
-for f in add-ss add-ssh add-trojan add-vless add-vmess auto-backup auto-backup-github auto-reboot backup-restore cek-login change-banner change-domain del-ssh del-xray dns-changer expired-cleaner info-akun install-bbr install-udp install-wireguard limit-ip list-ssh list-xray lock-akun menu menu-slowdns menu-ss menu-ssh menu-trojan menu-vless menu-vmess notify-telegram port-info quota-checker renew-akun restart-service running-system slowdns-info speedtest swap-ram trial-akun uninstall update-xray-auto xray-changer xray-common; do
+for f in add-ss add-ssh add-trojan add-vless add-vmess auto-backup auto-backup-github auto-reboot backup-restore cek-login change-banner change-domain del-ssh del-xray dns-changer expired-cleaner info-akun install-bbr install-udp install-wireguard limit-ip list-ssh list-xray lock-akun menu menu-slowdns menu-ss menu-ssh menu-trojan menu-vless menu-vmess notify-telegram port-info quota-checker renew-akun restart-service running-system slowdns-info speedtest swap-ram trial-akun uninstall update-xray-auto usage xray-changer xray-common; do
     update_file "menu/$f.sh" "/usr/sbin/$f" 755
 done
 systemctl restart ssh-ws 2>/dev/null || true

@@ -32,19 +32,19 @@ while true; do
     echo -e "${C}║${G} [10]${C} UDP Custom     ${G}[15]${Y} Ganti Domain/Banner ${N}"
     echo -e "${C}║${G} [11]${Y} Limit IP/Kuota ${G}[16]${Y} Speedtest ${N}"
     echo -e "${C}║${G} [12]${Y} Port Info      ${G}[17]${Y} BBR / Swap / DNS ${N}"
-    echo -e "${C}║${G} [13]${Y} Backup/Restore ${G}[18]${Y} Auto Reboot ${N}"
+    echo -e "${C}║${G} [13]${Y} Backup/Restore ${G}[18]${Y} Auto Reboot    ${G}[19]${Y} Usage ${N}"
     echo -e "${C}║${R}  [0]${R} Keluar ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
     echo -e "${C}║${Y}      Gunakan script ini dengan bijak       ${C}║${N}"
     echo -e "${C}╚══════════════════════════════════════════════╝${N}"
-    read -rp "Pilih [0-18]: " opt
+    read -rp "Pilih [0-19]: " opt
     case "$opt" in
         1) menu-ssh ;; 2) menu-vmess ;; 3) menu-vless ;;
         4) menu-trojan ;; 5) menu-ss ;; 6) menu-slowdns ;;
         7) restart-service ;; 8) info-akun ;; 0) exit 0 ;;
         9) install-wireguard ;; 10) install-udp ;;
         11) echo "Limit IP/Kuota diatur saat buat akun." ;; 12) port-info ;; 13) backup-restore ;; 14) notify-telegram ;;
-        15) change-domain ;; 16) speedtest ;; 17) install-bbr ;; 18) auto-reboot ;;
+        15) change-domain ;; 16) speedtest ;; 17) install-bbr ;; 18) auto-reboot ;; 19) usage ;;
         *) echo "Pilihan tidak dikenal." ;;
     esac
     echo; read -rp "Tekan Enter untuk kembali..." _
